@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <!-- WYMAGANIE: Responsywność na urządzeniach mobilnych i węższych oknach -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic — Festiwal Kina Sci-Fi (27–29 grudnia 2026)</title>
+
+    <!-- WYMAGANIE: Podpięcie frameworka Bootstrap 5 (CSS) do formularzy, przycisków i okna pop-up (Modal) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- WYMAGANIE: Różna stylizacja tekstu - import nowoczesnych czcionek z Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+   
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- WYMAGANIE: Dostępność (WCAG) - link "Skip to content" ułatwiający nawigację klawiaturą osobom niewidomym -->
+    <a href="#main-content" class="skip-link">Przejdź bezpośrednio do repertuaru</a>
+
+    <!-- WYMAGANIE: Element semantyczny <header> oraz <nav> -->
+    <header class="site-header">
+        <div class="container header-flex">
+            <a href="index.html" class="brand-logo" aria-label="Cinematic - Strona główna">
+                CINE<span>MATIC</span>
+            </a>
+
+            <nav aria-label="Główna nawigacja">
+                <ul class="nav-list">
+                    <!-- WYMAGANIE: Spójna nawigacja między 2 podstronami oraz sekcjami (#id) -->
+                    <li><a href="index.html" class="nav-link active" aria-current="page">Repertuar</a></li>
+                    <li><a href="#o-festiwalu" class="nav-link">O festiwalu</a></li>
+                    <li><a href="cennik.html" class="nav-link">Cennik i Lokalizacja</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- WYMAGANIE: Semantyczny znacznik <main> dla głównej treści -->
+    <main id="main-content">
+
+        <!-- SEKCJA POWITALNA -->
+        <section class="hero-banner" aria-labelledby="hero-heading">
+            <div class="container">
+                <span class="festival-date-badge">27 – 29 GRUDNIA 2026 • KATOWICE</span>
+                <!-- WYMAGANIE: Hierarchiczna struktura nagłówków (tylko jeden główny <h1> na stronie) -->
+                <h1 id="hero-heading">Cinematic — Festiwal Kina Sci-Fi</h1>
+                <p class="hero-subtitle">Trzy dni specjalnych pokazów między świętami a Sylwestrem. Wybierz dzień festiwalu, godzinę seansu oraz dokładny rząd i miejsce na sali.</p>
+                <a href="#repertuar" class="btn-cinema">Wybierz dzień i seans</a>
+            </div>
+        </section>
+
+        <!-- SEKCJA REPERTUARU (INTERAKTYWNY WYBÓR DNIA FESTIWALU) -->
+        <section id="repertuar" class="container section-padding" aria-labelledby="repertuar-heading">
+            <div class="section-header">
+                <h2 id="repertuar-heading">Repertuar: Niedziela, 27 grudnia</h2>
+                <!-- Interaktywny pasek wyboru dnia festiwalu (Flexbox) -->
+                <div class="day-selector" role="group" aria-label="Wybór dnia festiwalu">
+                    <button type="button" class="day-pill active" onclick="zmienDzien(0, this)">27 Gru (Nd)</button>
+                    <button type="button" class="day-pill" onclick="zmienDzien(1, this)">28 Gru (Pon)</button>
+                    <button type="button" class="day-pill" onclick="zmienDzien(2, this)">29 Gru (Wt)</button>
+                </div>
+            </div>
+
+            <!-- WYMAGANIE: Zastosowanie CSS Grid do ułożenia kart filmowych -->
+            <div class="movies-grid">
+
+                <!-- FILM 1: WYMAGANIE: Semantyczny element <article> dla pojedynczego filmu -->
+                <article class="movie-card featured-movie">
+                    <div class="poster-wrapper">
+                        <!-- WYMAGANIE: Zdjęcie produkcji + szczegółowy atrybut alt dla osób niewidomych -->
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" 
+                             alt="Kadr z filmu Cień Oriona: widok planety z orbity w niebieskiej poświacie" 
+                             class="movie-poster">
+                    </div>
+
+                    <div class="movie-info">
+                        <!-- WYMAGANIE: Hierarchia nagłówków (h3 wewnątrz sekcji z h2) -->
+                        <h3>Cień Oriona (2026)</h3>
+                        <p class="movie-meta">Sci-Fi / Thriller • 138 min • Od 15 lat</p>
+                        
+                        <!-- WYMAGANIE: Responsywność - ten opis zniknie na węższym ekranie, aby oszczędzić miejsce -->
+                        <p class="movie-desc">Załoga stacji badawczej na orbicie Jowisza odbiera sygnał, który nie powinien istnieć. Klaustrofobiczny thriller w gwiazdorskiej obsadzie.</p>
+
+                        <!-- Oznaczenia dostępności seansu -->
+                        <div class="accessibility-badges">
+                            <span class="badge-acc" title="Seans z napisami dla niesłyszących">Napisy PL</span>
+                            <span class="badge-acc" title="Dostępna audiodeskrypcja">Audiodeskrypcja</span>
+                        </div>
+
+                        <!-- Przyciski godzin seansów (podmieniają się automatycznie po kliknięciu dnia) -->
+                        <div class="showtimes-box">
+                            <p class="showtime-label">Wybierz godzinę seansu (2D / IMAX):</p>
+                            <div class="showtimes-list" id="showtimes-film-1">
+                                <button type="button" class="time-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" 
+                                        onclick="ustawSeans('Cień Oriona', '17:30 (Sala IMAX)')">17:30</button>
+                                <button type="button" class="time-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" 
+                                        onclick="ustawSeans('Cień Oriona', '20:15 (Sala 1)')">20:15</button>
+                                <button type="button" class="time-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" 
+                                        onclick="ustawSeans('Cień Oriona', '22:45 (Nocny Maraton)')">22:45</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- FILM 2 -->
+                <article class="movie-card">
+                    <div class="poster-wrapper">
+                        <img src="neon.jpg" 
+     alt="Kadr z filmu Neonowy Deszcz: futurystyczna ulica nocą oświetlona neonami" 
+     class="movie-poster">
+                    </div>
+
+                    <div class="movie-info">
+                        <h3>Neonowy Deszcz</h3>
+                        <p class="movie-meta">Cyberpunk / Akcja • 124 min • Od 16 lat</p>
+                        <p class="movie-desc">W deszczowym Nowym Tokio roku 2099 detektyw wspomnień tropi hakera kradnącego ludzkie sny. Wizualna uczta na wielkim ekranie.</p>
+
+                        <div class="accessibility-badges">
+                            <span class="badge-acc">Napisy PL</span>
+                            <span class="badge-acc">Pętla indukcyjna</span>
+                        </div>
+
+                        <div class="showtimes-box">
+                            <p class="showtime-label">Wybierz godzinę seansu (2D):</p>
+                            <div class="showtimes-list" id="showtimes-film-2">
+                                <button type="button" class="time-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" 
+                                        onclick="ustawSeans('Neonowy Deszcz', '18:00 (Sala 2)')">18:00</button>
+                                <button type="button" class="time-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" 
+                                        onclick="ustawSeans('Neonowy Deszcz', '21:00 (Sala 2)')">21:00</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- FILM 3 -->
+                <article class="movie-card">
+                    <div class="poster-wrapper">
+                        <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=600&q=80" 
+                             alt="Kadr z filmu Ostatni Sygnał: samotny astronauta na tle Ziemi i gwiazd" 
+                             class="movie-poster">
+                    </div>
+
+                    <div class="movie-info">
+                        <h3>Ostatni Sygnał</h3>
+                        <p class="movie-meta">Dramat Sci-Fi • 115 min • Od 12 lat</p>
+                        <p class="movie-desc">Poruszająca opowieść o samotnej misji ratunkowej na skraju Układu Słonecznego i cenie powrotu do domu.</p>
+
+                        <div class="accessibility-badges">
+                            <span class="badge-acc">Dubbing PL</span>
+                            <span class="badge-acc">Napisy PL</span>
+                        </div>
+
+                        <div class="showtimes-box">
+                            <p class="showtime-label">Wybierz godzinę seansu (2D):</p>
+                            <div class="showtimes-list" id="showtimes-film-3">
+                                <button type="button" class="time-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" 
+                                        onclick="ustawSeans('Ostatni Sygnał', '16:15 (Sala 3)')">16:15</button>
+                                <button type="button" class="time-btn" data-bs-toggle="modal" data-bs-target="#bookingModal" 
+                                        onclick="ustawSeans('Ostatni Sygnał', '19:30 (Sala 3)')">19:30</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SEKCJA INFORMACYJNA (#o-festiwalu) -->
+        <section id="o-festiwalu" class="info-strip" aria-labelledby="info-heading">
+            <div class="container">
+                <h2 id="info-heading">Dlaczego warto odwiedzić festiwal Cinematic (27–29 grudnia)?</h2>
+                <div class="features-flex">
+                    <div class="feature-box">
+                        <h3>Dźwięk Dolby Atmos</h3>
+                        <p>Każda sala festiwalowa wyposażona jest w kinowy system dźwięku przestrzennego najwyższej klasy.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>Pełna dostępność</h3>
+                        <p>Oferujemy miejsca dla wózków inwalidzkich, pętle indukcyjne oraz darmowe słuchawki do audiodeskrypcji.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>Spotkania z twórcami</h3>
+                        <p>Po wieczornych seansach 28 i 29 grudnia zapraszamy na dyskusje z twórcami gatunku Sci-Fi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- WYMAGANIE: Semantyczna stopka <footer> -->
+    <footer class="site-footer">
+        <div class="container footer-flex">
+            <p>&copy; 2026 Cinematic (27–29 grudnia) — Projekt zaliczeniowy (Techniki WWW).</p>
+            <a href="cennik.html">Sprawdź cennik i dojazd &rarr;</a>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- WYMAGANIE: Komponent Bootstrapa (Modal / Pop-up + Formularz rezerwacji) -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content cinema-modal">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="bookingModalLabel">Rezerwacja miejsca — Cinematic</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Zamknij okno"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Wybrana data, film i godzina podstawiają się tu automatycznie -->
+                    <div class="selected-screening-box mb-3">
+                        <p class="mb-1">Film: <strong id="modalMovieTitle" class="text-warning">Cień Oriona</strong></p>
+                        <p class="mb-1">Dzień festiwalu: <strong id="modalDate">Niedziela, 27 grudnia 2026</strong></p>
+                        <p class="mb-0">Godzina i sala: <strong id="modalShowtime">17:30</strong></p>
+                    </div>
+
+                    <!-- Formularz Bootstrapa z wyborem rzędu ORAZ numeru fotela -->
+                    <form id="ticketForm" onsubmit="potwierdzRezerwacje(event)">
+                        <div class="mb-3">
+                            <label for="userName" class="form-label">Imię i nazwisko</label>
+                            <input type="text" class="form-control cinema-input" id="userName" placeholder="np. Jan Kowalski" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userEmail" class="form-label">Adres e-mail (wyślemy tu kod QR biletu)</label>
+                            <input type="email" class="form-control cinema-input" id="userEmail" placeholder="jan@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="ticketType" class="form-label">Rodzaj biletu</label>
+                            <select class="form-select cinema-input" id="ticketType">
+                                <option value="Normalny (28 zł)">Normalny (28 zł)</option>
+                                <option value="Ulgowy / Studencki (21 zł)">Ulgowy / Studencki (21 zł)</option>
+                                <option value="Karnet 3-dniowy (69 zł)">Karnet 27–29 grudnia (69 zł)</option>
+                            </select>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label for="seatRow" class="form-label">Wybierz rząd</label>
+                                <select class="form-select cinema-input" id="seatRow">
+                                    <option value="Rząd 1 (Bez barier)">Rząd 1 (Bez barier)</option>
+                                    <option value="Rząd 3">Rząd 3</option>
+                                    <option value="Rząd 5 (Środek sali)" selected>Rząd 5 (Środek sali)</option>
+                                    <option value="Rząd 7">Rząd 7</option>
+                                    <option value="Rząd 9 (VIP)">Rząd 9 (VIP)</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label for="seatNumber" class="form-label">Numer miejsca (fotel)</label>
+                                <select class="form-select cinema-input" id="seatNumber">
+                                    <option value="Miejsce 4">Miejsce 4</option>
+                                    <option value="Miejsce 5">Miejsce 5</option>
+                                    <option value="Miejsce 7 (Środek)" selected>Miejsce 7 (Środek)</option>
+                                    <option value="Miejsce 8 (Środek)">Miejsce 8 (Środek)</option>
+                                    <option value="Miejsce 10">Miejsce 10</option>
+                                    <option value="Miejsce 12">Miejsce 12</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-cinema w-100 mt-2">Zarezerwuj wybrane miejsce</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skrypt Bootstrapa (wymagany do działania okna pop-up Modal) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Skrypt obsługujący zmianę dni festiwalu (27-29 grudnia) oraz rezerwację konkretnego miejsca -->
+    <script>
+        // Harmonogram na 3 dni festiwalu (27, 28, 29 grudnia 2026)
+        const dniFestiwalu = [
+            {
+                pelnaData: "Niedziela, 27 grudnia 2026",
+                film1: ["17:30 (Sala IMAX)", "20:15 (Sala 1)", "22:45 (Nocny Maraton)"],
+                film2: ["18:00 (Sala 2)", "21:00 (Sala 2)"],
+                film3: ["16:15 (Sala 3)", "19:30 (Sala 3)"]
+            },
+            {
+                pelnaData: "Poniedziałek, 28 grudnia 2026",
+                film1: ["16:00 (Sala 1)", "19:15 (Sala IMAX)"],
+                film2: ["17:45 (Sala 2)", "20:30 (Sala 2)", "23:00 (Pokaz Specjalny)"],
+                film3: ["15:30 (Sala 3)", "18:30 (Sala 3)"]
+            },
+            {
+                pelnaData: "Wtorek, 29 grudnia 2026",
+                film1: ["18:00 (Sala IMAX)", "21:15 (Finał Festiwalu)"],
+                film2: ["16:30 (Sala 2)", "19:45 (Sala 2)"],
+                film3: ["17:00 (Sala 3)", "20:00 (Sala 3)"]
+            }
+        ];
+
+        let aktualnyDzien = dniFestiwalu[0].pelnaData;
+
+        function zmienDzien(indeksDnia, kliknietyPrzycisk) {
+            const daneDnia = dniFestiwalu[indeksDnia];
+            aktualnyDzien = daneDnia.pelnaData;
+
+            // 1. Zmiana nagłówka sekcji
+            document.getElementById('repertuar-heading').textContent = "Repertuar: " + daneDnia.pelnaData.replace(" 2026", "");
+
+            // 2. Podświetlenie aktywnego przycisku dnia
+            document.querySelectorAll('.day-pill').forEach(btn => btn.classList.remove('active'));
+            kliknietyPrzycisk.classList.add('active');
+
+            // 3. Generowanie przycisków godzin dla każdego z 3 filmów
+            generujPrzyciski('showtimes-film-1', 'Cień Oriona', daneDnia.film1);
+            generujPrzyciski('showtimes-film-2', 'Neonowy Deszcz', daneDnia.film2);
+            generujPrzyciski('showtimes-film-3', 'Ostatni Sygnał', daneDnia.film3);
+        }
+
+        function generujPrzyciski(kontenerId, tytulFilmu, listaGodzin) {
+            const kontener = document.getElementById(kontenerId);
+            kontener.innerHTML = "";
+            listaGodzin.forEach(godzinaInfo => {
+                const samaGodzina = godzinaInfo.split(" ")[0]; // Wyciąga np. "17:30" na przycisk
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "time-btn";
+                btn.setAttribute("data-bs-toggle", "modal");
+                btn.setAttribute("data-bs-target", "#bookingModal");
+                btn.textContent = samaGodzina;
+                btn.onclick = () => ustawSeans(tytulFilmu, godzinaInfo);
+                kontener.appendChild(btn);
+            });
+        }
+
+        function ustawSeans(tytul, godzina) {
+            document.getElementById('modalMovieTitle').textContent = tytul;
+            document.getElementById('modalDate').textContent = aktualnyDzien;
+            document.getElementById('modalShowtime').textContent = godzina;
+        }
+
+        function potwierdzRezerwacje(event) {
+            event.preventDefault();
+            const film = document.getElementById('modalMovieTitle').textContent;
+            const data = document.getElementById('modalDate').textContent;
+            const godzina = document.getElementById('modalShowtime').textContent;
+            const imie = document.getElementById('userName').value;
+            const rzad = document.getElementById('seatRow').value;
+            const miejsce = document.getElementById('seatNumber').value;
+
+            alert(`Potwierdzenie rezerwacji — CINEMATIC:\n\nWidz: ${imie}\nFilm: ${film}\nData: ${data}\nSeans: ${godzina}\nWybrane miejsce: ${rzad}, ${miejsce}`);
+            
+            const modalEl = document.getElementById('bookingModal');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            modal.hide();
+        }
+    </script>
+</body>
+</html>
